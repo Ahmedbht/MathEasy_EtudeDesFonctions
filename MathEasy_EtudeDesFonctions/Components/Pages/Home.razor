@@ -1,9 +1,7 @@
-﻿@page
-@model MathEasy_EtudeDesFonctions.Pages.IndexModel
+@page "/"
 
-@{
-    ViewData["Title"] = "Accueil";
-}
+<PageTitle>Accueil - MathEasy</PageTitle>
+
 
 <div class="home-container">
 
@@ -15,7 +13,7 @@
             Votre plateforme interactive pour l'étude des mathématiques.
         </p>
 
-        <a asp-page="/Calculatrices/EtudeFonction"
+        <a href="Calculatrices/EtudeFonction"
            class="btn btn-primary btn-lg mt-3">
             Commencer l'étude d'une fonction
         </a>
@@ -35,7 +33,7 @@
                     et les nombres complexes.
                 </p>
 
-                <a asp-page="/Algebre/NombresComplexes"
+                <a href="Algebre/NombresComplexes"
                    class="btn btn-outline-primary">
                     Opérations sur les nombres complexes
                 </a>
@@ -53,7 +51,7 @@
                     les dérivées et les courbes représentatives.
                 </p>
 
-                <a asp-page="/Calculatrices/EtudeFonction"
+                <a href="Calculatrices/EtudeFonction"
                    class="btn btn-outline-primary">
                     Étudier une fonction
                 </a>
@@ -71,7 +69,7 @@
                     variations, extremum et représentation graphique.
                 </p>
 
-                <a asp-page="/Calculatrices/EtudeParabolique"
+                <a href="Calculatrices/EtudeParabolique"
                    class="btn btn-outline-primary">
                     Étudier une parabole
                 </a>

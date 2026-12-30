@@ -1,0 +1,26 @@
+@inherits LayoutComponentBase
+
+<header>
+    <nav class="navbar navbar-expand bg-white border-bottom shadow-sm px-3">
+        <NavLink class="navbar-brand" href="/" Match="NavLinkMatch.All">MathEasy</NavLink>
+        <div class="navbar-nav">
+            <NavLink class="nav-link" href="Calculatrices/EtudeFonction">Étude d'une fonction</NavLink>
+            <NavLink class="nav-link" href="Calculatrices/EtudeParabolique">Parabole</NavLink>
+            <NavLink class="nav-link" href="Algebre/NombresComplexes">Nombres complexes</NavLink>
+        </div>
+    </nav>
+</header>
+
+<main>
+    @Body
+</main>
+
+<footer>
+    <p>&copy; 2026 - MathEasy (Blazor Server)</p>
+</footer>
+
+<div id="blazor-error-ui">
+    Une erreur est survenue.
+    <a href="" class="reload">Recharger</a>
+    <a class="dismiss">🗙</a>
+</div>

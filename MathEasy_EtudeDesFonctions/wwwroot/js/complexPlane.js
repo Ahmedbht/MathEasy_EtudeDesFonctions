@@ -1,176 +1,10 @@
-﻿@page
-@model MathEasy.Pages.Algebre.NombresComplexesModel
-@using System.Globalization
-
-@{
-    ViewData["Title"] = "Opérations sur les nombres complexes";
-}
-
-<div class="container mt-4 mb-5">
-
-    <h1 class="text-center mb-3">
-        Opérations sur les nombres complexes
-    </h1>
-
-    <p class="text-center text-muted">
-        Saisir les nombres réels a et b pour calculer z = a + ib.
-    </p>
-
-    <section class="card shadow p-4">
-        <form method="post">
-
-            <div class="row g-3">
-
-                <div class="col-md-6">
-                    <label asp-for="A" class="form-label fw-bold">
-                        Valeur de a
-                    </label>
-
-                    <input asp-for="A"
-                           type="number"
-                           step="any"
-                           class="form-control" />
-                </div>
-
-                <div class="col-md-6">
-                    <label asp-for="B" class="form-label fw-bold">
-                        Valeur de b
-                    </label>
-
-                    <input asp-for="B"
-                           type="number"
-                           step="any"
-                           class="form-control" />
-                </div>
-
-            </div>
-
-            <button type="submit" class="btn btn-primary w-100 mt-3">
-                Calculer les opérations
-            </button>
-
-        </form>
-    </section>
-
-    @if (Model.IsCalculated)
-    {
-        <section class="card shadow p-4 mt-4">
-
-            <h2 class="h4 text-center text-primary">
-                Résultats
-            </h2>
-
-            <div class="alert alert-info mt-3">
-
-                <p class="mb-2">
-                    <strong>Forme algébrique :</strong>
-                    @Model.AlgebraicForm
-                </p>
-
-                <p class="mb-2">
-                    <strong>Partie réelle :</strong>
-                    Re(z) = @Model.RealPart
-                </p>
-
-                <p class="mb-2">
-                    <strong>Partie imaginaire :</strong>
-                    Im(z) = @Model.ImaginaryPart
-                </p>
-
-                <p class="mb-2">
-                    <strong>Conjugué :</strong>
-                    @Model.Conjugate
-                </p>
-
-                <p class="mb-2">
-                    <strong>Module :</strong>
-                    |z| = @Model.Modulus
-                </p>
-
-                <p class="mb-2">
-                    <strong>Produit :</strong>
-                    z × z̄ = @Model.Product
-                </p>
-
-                <p class="mb-2">
-                    <strong>Argument principal :</strong>
-                    @Model.ArgumentRadians rad =
-                    @Model.ArgumentDegrees°
-                </p>
-
-                <p class="mb-0">
-                    <strong>Forme trigonométrique :</strong>
-                    @Model.TrigonometricForm
-                </p>
-
-            </div>
-        </section>
-
-        <section class="card shadow p-4 mt-4">
-
-            <h2 class="h4 text-center text-primary">
-                Représentation dans le plan complexe
-            </h2>
-
-            <p class="text-center text-muted mb-2">
-                Le point M représente le nombre complexe z = x + iy,
-                avec M(x, y).
-            </p>
-
-            <div class="w-100" style="max-width: 760px; margin: 0 auto;">
-
-                <canvas id="complexPlane"
-                        width="720"
-                        height="520"
-                        class="img-fluid border rounded"
-                        style="width:100%; height:auto; background:#fff;"
-                        data-real="@Model.RealCoordinate.ToString(CultureInfo.InvariantCulture)"
-                        data-imaginary="@Model.ImaginaryCoordinate.ToString(CultureInfo.InvariantCulture)"
-                        aria-label="Plan complexe représentant le point M, le module et l'argument">
-                </canvas>
-
-            </div>
-
-            <div class="d-flex flex-wrap justify-content-center gap-3 mt-3">
-
-                <span style="color:#2563eb;">
-                    <strong>● Vecteur OM : z</strong>
-                </span>
-
-                <span style="color:#f97316;">
-                    <strong>● Module : |z|</strong>
-                </span>
-
-                <span style="color:#16a34a;">
-                    <strong>● Argument : θ</strong>
-                </span>
-
-                <span style="color:#dc2626;">
-                    <strong>● Point M</strong>
-                </span>
-
-            </div>
-
-            <p class="text-center mt-3 mb-0">
-                <strong>
-                    M(@Model.RealPart ; @Model.ImaginaryPart)
-                </strong>
-                — abscisse : Re(z), ordonnée : Im(z).
-            </p>
-
-        </section>
-    }
-
-</div>
-
-@section Scripts {
-
-    <script>
-        (() => {
+// Migration Blazor : le script inline de la Razor Page devient une fonction
+// appelée depuis le composant NombresComplexes.razor via JS interop.
+window.drawComplexPlane = (canvas, real, imaginary) => {
 
             // 1. Récupération du canvas
 
-            const canvas = document.getElementById('complexPlane');
+            // Le canvas est transmis par Blazor (ElementReference)
 
             if (!canvas) return;
 
@@ -178,8 +12,7 @@
 
             if (!ctx) return;
 
-            const real = Number(canvas.dataset.real);
-            const imaginary = Number(canvas.dataset.imaginary);
+            // real et imaginary sont transmis par Blazor via IJSRuntime
 
             if (!Number.isFinite(real) || !Number.isFinite(imaginary)) {
                 return;
@@ -519,9 +352,4 @@
                 my - 12
             );
 
-        })();
-    </script>
-}
-
-
-
+        };
